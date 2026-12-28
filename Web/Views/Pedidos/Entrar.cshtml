@@ -1,0 +1,7 @@
+<h1>Ingreso a la cafetería</h1>
+<form asp-action="Entrar" method="post">
+<div asp-validation-summary="All"></div>
+<p><label>Carné<br><input name="carne" required pattern="[0-9]{9}"></label></p>
+<p><label>Clave<br><input name="clave" type="password" required></label></p>
+<button>Entrar</button>
+</form>

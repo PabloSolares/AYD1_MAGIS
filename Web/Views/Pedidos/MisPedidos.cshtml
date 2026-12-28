@@ -1,0 +1,22 @@
+@model List<Pedido>
+<h1>Mis pedidos de hoy</h1>
+@if (Model.Count == 0)
+{
+    <p>Aún no tienes pedidos hoy. <a asp-action="Armar">Ver el menú</a></p>
+}
+@foreach (var p in Model)
+{
+    <article>
+    <b>Pedido #@p.Id · @p.Fecha.ToString("HH:mm")</b>
+    <p>@p.Estado</p>
+    @if (p.Estado == "Listo")
+    {
+        <mark>¡Pasa a recoger!</mark>
+    }
+    @foreach (var d in p.Detalles)
+    {
+        <div>@d.Cantidad × @d.Producto.Nombre</div>
+    }
+    <p>Total Q @p.Total.ToString("0.00")</p>
+    </article>
+}

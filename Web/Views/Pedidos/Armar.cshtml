@@ -1,0 +1,24 @@
+@model List<Producto>
+<h1>Armar pedido</h1>
+<p>Indica cuántas unidades quieres de cada producto.</p>
+<form asp-action="Armar" method="post">
+<div asp-validation-summary="All"></div>
+@foreach (var p in Model)
+{
+    <label class="fila"><strong>@p.Nombre</strong> Q @p.Precio.ToString("0.00")
+    <input type="number" required min="0" max="20" value="0" name="cantidades[@p.Id]" data-precio="@p.Precio.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+    </label>
+}
+<p>Total <b id="total">Q 0.00</b></p>
+<button>Confirmar pedido</button>
+</form>
+<script>
+function calcular(){
+    let suma = 0;
+    for(const campo of document.querySelectorAll('[data-precio]'))
+        suma += campo.dataset.precio * campo.value;
+    document.querySelector('#total').textContent = 'Q ' + suma.toFixed(2);
+}
+document.addEventListener('input', calcular);
+window.addEventListener('pageshow', calcular);
+</script>
