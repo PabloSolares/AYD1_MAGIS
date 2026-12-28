@@ -1,5 +1,15 @@
 # Mini PideYa
 
+## Integrantes
+
+| Nombre | Carné |
+|---|---|
+| José Antonio García Roca | 202401166 |
+| Pablo Daniel Solares Samayoa | 202400044 |
+| Ángel Emanuel Rodríguez Corado | 202404856 |
+
+## Ejecución
+
 Desde la carpeta que contiene MiniPideYa.slnx, con el SDK de .NET 10 instalado, ejecuta
 
 ```sh
